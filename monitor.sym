@@ -127,7 +127,7 @@ NOT_PRESSED_SS           FF3B
 NUM_KBD_LOOP             FEC3
 OUT_ADDR_FROM_HL         FB90
 OUT_BIT_LOOP1            FC66
-OUT_BITE_LOOP2           FC7B
+OUT_BIT_LOOP2            FC7B
 OUT_BLOCK_LOOP           FB86
 OUT_NEXT_BIT             FC58
 OUTB                     F80C

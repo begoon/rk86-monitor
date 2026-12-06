@@ -1110,10 +1110,10 @@ not_last_bit:                            ; FC7A
                  mov     b, a
 
 ; Цикл задержки прямого полупериода
-out_bite_loop2:                          ; FC7B
+out_bit_loop2:                          ; FC7B
                  pop     psw             ; Регенерация ОЗУ
                  dcr     b
-                 jnz     out_bite_loop2
+                 jnz     out_bit_loop2
 
                  inr     d               ; Проверка на последний бит
                  dcr     d
