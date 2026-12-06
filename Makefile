@@ -1,4 +1,4 @@
-ASM := npx --yes asm8080
+ASM := npx --yes asm8080@1.0.35
 
 all: build test
 

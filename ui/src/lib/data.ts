@@ -1,7 +1,27 @@
 import raw from '../../../monitor.json';
-import type { Listing } from './types';
+import type { CodeLine, Listing, RawListing } from './types';
 
-const listing = raw as Listing;
+const LISTING_VERSION = 2;
+
+function toListing(r: RawListing): Listing {
+  if (r.version !== LISTING_VERSION) {
+    throw new Error(
+      `monitor.json has format version ${r.version}, expected ${LISTING_VERSION}`,
+    );
+  }
+  const code = r.code.map(({ arg1, arg2, data, bytes, chars, length: _length, ...rest }) => {
+    const line: CodeLine = rest;
+    if (arg1) line.arg1 = arg1.text;
+    if (arg2) line.arg2 = arg2.text;
+    if (data) line.data = data.parts.map((p) => p.text).join(', ');
+    if (bytes) line.bytes = bytes.join(' ');
+    if (chars) line.chars = chars.join('');
+    return line;
+  });
+  return { code, symbols: r.symbols, map: r.map };
+}
+
+const listing = toListing(raw as RawListing);
 
 export const code = listing.code;
 export const symbols = listing.symbols;

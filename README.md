@@ -28,7 +28,7 @@ make test     # сравнение результата с original/mon32.bin
 make clean
 ```
 
-Ассемблер: [`asm8080`](https://www.npmjs.com/package/asm8080) из npm (`npx --yes asm8080` или `bunx --bun asm8080`). Требуется Node.js или [Bun](https://bun.sh).
+Ассемблер: [`asm8080`](https://www.npmjs.com/package/asm8080) из npm , версия зафиксирована в Makefile (`npx --yes asm8080@1.0.35`). Требуется Node.js или [Bun](https://bun.sh).
 
 ## Соглашения
 

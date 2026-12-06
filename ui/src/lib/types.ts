@@ -11,6 +11,36 @@ export type CodeLine = {
   comment?: string;
 };
 
+// asm8080 -l JSON (format version 2) emits each operand as an object,
+// db/dw operands as a list of parts, and bytes/chars as per-byte arrays;
+// data.ts flattens them back to the strings kept in CodeLine.
+export type RawArg = {
+  text: string;
+  type: 'reg' | 'regpair' | 'imm8' | 'imm16' | 'addr16';
+  value?: number;
+};
+
+export type RawData = {
+  kind: 'db' | 'dw';
+  parts: { text: string; bytes: string[]; values: number[]; chars: string[] }[];
+};
+
+export type RawCodeLine = Omit<CodeLine, 'arg1' | 'arg2' | 'data' | 'bytes' | 'chars'> & {
+  arg1?: RawArg;
+  arg2?: RawArg;
+  data?: RawData;
+  bytes?: string[];
+  chars?: string[];
+  length?: number;
+};
+
+export type RawListing = {
+  version: number;
+  code: RawCodeLine[];
+  symbols: Record<string, string>;
+  map: Listing['map'];
+};
+
 export type Listing = {
   code: CodeLine[];
   symbols: Record<string, string>;
