@@ -24,7 +24,7 @@ make docs     # regenerate listing + build single-file ui/ → docs/index.html
 make clean
 ```
 
-Assembler: `asm8080` from npm pinned in the Makefile (`npx --yes asm8080@1.0.35`); its `-l` JSON is format version 2, where `arg1`/`arg2` are `{text, type, value}` objects. Bump the pin deliberately and check the viewer still renders. Requires Node.js; Bun is used for the UI build (`bun install` + `vite build`).
+Assembler: `asm8080` from npm pinned in the Makefile (`npx --yes asm8080@1.0.35`); its `-l` JSON is format version 2, where `arg1`/`arg2` are `{text, type, value}` objects, `data` is a list of parts and `bytes`/`chars` are per-byte arrays; `ui/src/lib/data.ts` flattens them. Bump the pin deliberately and check the viewer still renders. Requires Node.js; Bun is used for the UI build (`bun install` + `vite build`).
 
 The assembler supports expressions: `+`, `-`, `*`, `/`, `%`, `|`, `&`, `^`, `~`, `<<`, `>>`, `()`, `LOW()`, `HIGH()`.
 
